@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085309-BAED-HiaiHarmonicArithmeticNecessity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix $0<\\alpha<1$ and $p,q>0$. For positive definite complex matrices $A,B$, define Hiai's weighted quasi-harmonic and quasi-arithmetic means by\n$$\n\\begin{aligned}\n\\mathcal H_{\\alpha,p}(A,B)\n  &= \\left(\\bigl((1-\\alpha)(A^p)^{-1}+\\alpha(B^p)^{-1}\\bigr)^{-1}\\right)^{1/p},\\\\\n\\mathcal A_{\\alpha,q}(A,B)\n  &= \\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n\\end{aligned}\n$$\nIf $\\mathcal H_{\\alpha,p}(A,B)\\le\\mathcal A_{\\alpha,q}(A,B)$ in the Loewner order for every pair of positive definite complex $2\\times2$ matrices $A,B$, must both $p\\ge1$ and $q\\ge1$ hold?",
+          "title": "Necessity in Hiai’s quasi-harmonic versus quasi-arithmetic matrix mean inequality in dimension two",
+          "value": "Tests whether positive definite complex two-by-two matrices already force both sharp lower bounds for Hiai’s Loewner comparison."
+        },
+        "zh": {
+          "statement": "固定 $0<\\alpha<1$ 及 $p,q>0$。对复正定矩阵 $A,B$，定义 Hiai 的加权拟调和均值和加权拟算术均值\n$$\n\\begin{aligned}\n\\mathcal H_{\\alpha,p}(A,B)\n  &= \\left(\\bigl((1-\\alpha)(A^p)^{-1}+\\alpha(B^p)^{-1}\\bigr)^{-1}\\right)^{1/p},\\\\\n\\mathcal A_{\\alpha,q}(A,B)\n  &= \\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n\\end{aligned}\n$$\n如果对任意一对 $2\\times2$ 复正定矩阵 $A,B$ 都有 Löwner 序下的 $\\mathcal H_{\\alpha,p}(A,B)\\le\\mathcal A_{\\alpha,q}(A,B)$，是否必有 $p\\ge1$ 且 $q\\ge1$？",
+          "title": "Hiai 拟调和与拟算术矩阵均值不等式的二维必要性",
+          "value": "考察仅检验二阶复正定矩阵是否就足以推出 Hiai 的 Löwner 序比较中两个指数的最优下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fumio Hiai"
+        ],
+        "locator": "arXiv:2508.20309v2, §5(4), p. 45, necessity of p ≥ 1 and q ≥ 1 in the universal Loewner comparison.",
+        "path": "README.md",
+        "prior_credit": "Fumio Hiai posed the necessity question and gave sufficiency for p, q ≥ 1 in §5(4), using Theorem 4.16. TrureTuring’s D5.S3.Quantum.Matrix.HiaiHarmonicArithmetic.result proves necessity already for positive definite complex two-by-two matrices.",
+        "revision": "de348996ff0062db881fa72dfceb9e981bad3e79",
+        "sha256": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2"
+      },
+      "state": "preparing",
+      "target_digest": "322f932ea39bfad591e987087584c43e5226f07f8a2bc45c785aeb947e0a064f"
+    }
+  }
 }
