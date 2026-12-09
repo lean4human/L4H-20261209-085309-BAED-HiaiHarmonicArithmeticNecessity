@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Remark 2.1(1) gives equality of both means with A at α = 0 and with B at α = 1. The strict positivity of each exponent keeps its reciprocal well-defined.",
+      "clause": "fixed-parameters",
+      "conclusion": "For each such triple, universal comparison at that triple must imply both lower bounds.",
+      "definitions": "The four inequalities on real numbers encode an interior weight and two strictly positive exponents.",
+      "dependencies": "The parameter conventions are stated in §2.1, Remark 2.1(1) and the opening of §4.",
+      "hypotheses": "The target assumes 0 < α, α < 1, 0 < p and 0 < q in the same order as the frozen statement.",
+      "nonvacuity": "The allowed weight interval contains one half, and the exponents include p = q = 1, where the source proves the comparison.",
+      "quantifiers": "The outer universal quantifier chooses α, p and q before the matrix-pair quantifier. Every pair in a premise is tested at those same values.",
+      "scope_and_credit": "The frozen parameters express the nondegenerate necessity question attributed to Hiai in §5(4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 1 the definition reduces to the weighted arithmetic mean. At A = B it recovers that common input.",
+      "clause": "quasi-arithmetic-mean",
+      "conclusion": "This weighted power mean occupies the right side of the Loewner comparison.",
+      "definitions": "CFC.rpow applies q to each input, the real weights multiply those powers, and the exponent 1/q is applied to their weighted sum.",
+      "dependencies": "Section 2.1(i) gives the formula. Mathlib CFC.rpow on positive definite matrices implements the spectral power used there.",
+      "hypotheses": "Positive definite A and B have positive definite real powers. The two positive weights preserve positive definiteness in the sum.",
+      "nonvacuity": "Taking A = B equal to the identity gives the identity, an admissible instance of the arithmetic formula.",
+      "quantifiers": "The arithmetic formula is evaluated at the common α and q for every pair A, B in the universal premise.",
+      "scope_and_credit": "The mean is Hiai's quasi-arithmetic mean specialized to positive definite complex two-by-two matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 1 the formula is the ordinary weighted harmonic mean. For singular matrices Hiai defines the harmonic step by a regularization limit.",
+      "clause": "quasi-harmonic-mean",
+      "conclusion": "This weighted harmonic power mean occupies the left side of the Loewner comparison.",
+      "definitions": "Lean powers the inputs by p, inverts each power, takes their weighted sum and inverts that sum before applying the exponent 1/p.",
+      "dependencies": "Section 2.1(ii) defines the inverse expression and its regularized extension. The Lean expression uses matrix inversion and CFC.rpow.",
+      "hypotheses": "Both powered inputs and their inverses are positive definite, so the positively weighted sum is invertible and positive definite.",
+      "nonvacuity": "The identity test pair gives the identity after both inversions and the outer power. Every step is defined on the stated positive definite domain.",
+      "quantifiers": "The harmonic formula is evaluated at the common α and p for every pair A, B in the universal premise.",
+      "scope_and_credit": "Hiai supplies the mean and its singular extension. The frozen target uses the positive definite restriction of that same formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is non-strict and includes equality. The universal premise tests coincident, commuting and noncommuting positive definite pairs.",
+      "clause": "universal-loewner-comparison",
+      "conclusion": "The universal matrix comparison is the antecedent of the implication to p ≥ 1 and q ≥ 1.",
+      "definitions": "Under the MatrixOrder scope, X ≤ Y means that Y − X is positive semidefinite, as defined in §2.2(a).",
+      "dependencies": "The frozen scope opens Mathlib MatrixOrder. The paper's universal convention on pp. 3–4 and its Loewner definition on p. 7 fix the interpretation.",
+      "hypotheses": "A.PosDef and B.PosDef are required individually. The bound compares the harmonic mean at p with the arithmetic mean at q.",
+      "nonvacuity": "The test domain contains the identity pair, and the source's sufficient range gives parameter triples satisfying the entire universal premise.",
+      "quantifiers": "For each fixed α, p and q the premise quantifies over every ordered pair of complex two-by-two matrices satisfying the two positivity hypotheses.",
+      "scope_and_credit": "The frozen test class lies inside Hiai's original all-dimensional positive semidefinite domain, so a proof with this premise establishes the original necessity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both p = 1 and q = 1 are permitted by the conclusion. Either exponent below one is sufficient to violate the conjunction.",
+      "clause": "joint-exponent-bounds",
+      "conclusion": "The complete conclusion is 1 ≤ p ∧ 1 ≤ q. Each lower bound is weak and each is required.",
+      "definitions": "The comparisons 1 ≤ p and 1 ≤ q are expressible independently in the real order and are joined by logical conjunction.",
+      "dependencies": "Section 5(4) explicitly asks if comparison holds only when both bounds hold and invokes Theorem 4.16 for the reverse implication.",
+      "hypotheses": "The universal harmonic-to-arithmetic Loewner comparison supplies the hypothesis for each lower bound.",
+      "nonvacuity": "Hiai's sufficient range contains the endpoint pair p = q = 1, where the universal premise and both equalities can hold.",
+      "quantifiers": "Each triple satisfying its four range conditions and the universal comparison must satisfy the conjunction of the two bounds.",
+      "scope_and_credit": "The question and sufficient comparison are due to Hiai. The fixed TrureTuring declaration supplies the later proof of the two necessary bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the scalar inequality holds at every positive pair of exponents. For each dimension at least two a common identity block preserves a failing two-by-two comparison.",
+      "clause": "dimension-two-reduction",
+      "conclusion": "Applying the frozen implication to this specialized premise yields both necessary lower bounds for the original universal comparison.",
+      "definitions": "On the test class, positive definite inputs are positive semidefinite and the regularized source harmonic operation agrees with ordinary inversion.",
+      "dependencies": "Section 2 gives the all-dimensional convention, §2.1 gives the definitions on both domains, and Theorem 2.6 gives positive definite approximation for universal comparisons.",
+      "hypotheses": "The source's universal premise entails the frozen premise by specialization to dimension two and restriction to its positive definite pairs.",
+      "nonvacuity": "Dimension two contains positive definite input pairs. The source sufficiency at p = q = 1 shows the all-dimensional universal premise is attainable.",
+      "quantifiers": "The source convention quantifies over all finite dimensions and all positive semidefinite pairs at fixed parameters. The frozen premise tests every positive definite pair in dimension two.",
+      "scope_and_credit": "The Lean theorem proves the two-by-two implication. The all-dimensional implication and the fixed-dimensional identity-block extension follow by the stated paper deductions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7124d2dac63d0d2cbf41a716d98161e8409921b9cdce8254836a0f2d01418fab",
+  "repository": "lean4human/L4H-20261209-085309-BAED-HiaiHarmonicArithmeticNecessity",
+  "reviewer_operation": "site-review-vusnZ5bV50UeKgoNz8_rrBf61gTcNlTnNyjWl0bYl80",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the parameters, both formulas, the universal Loewner premise on positive definite complex two-by-two matrices, and both lower bounds. The Lean target contains each obligation. The original question in arXiv:2508.20309v2 §5(4) uses the all-dimensional positive semidefinite convention of §2. Its premise entails the frozen premise by restriction, with the same powers, inverses and order on that test class. A common identity block carries any two-by-two obstruction to each fixed dimension at least two. The source treats sufficiency separately via Theorem 4.16 and records the degenerate weights in Remark 2.1(1).",
+  "source_digest": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2",
+  "target_id": "proposition"
+}
