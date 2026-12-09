@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $0<\\alpha<1$ and $p,q>0$.",
+      "id": "fixed-parameters",
+      "lean_fragment": "∀ α p q : ℝ, 0 < α → α < 1 → 0 < p → 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal A_{\\alpha,q}(A,B)\n  &= \\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.",
+      "id": "quasi-arithmetic-mean",
+      "lean_fragment": "noncomputable def HiaiHarmonicArithmeticTarget.arithmeticMean\n    (α q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  CFC.rpow ((1 - α) • CFC.rpow A q + α • CFC.rpow B q) (1 / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal H_{\\alpha,p}(A,B)\n  &= \\left(\\bigl((1-\\alpha)(A^p)^{-1}+\\alpha(B^p)^{-1}\\bigr)^{-1}\\right)^{1/p},\\\\",
+      "id": "quasi-harmonic-mean",
+      "lean_fragment": "noncomputable def HiaiHarmonicArithmeticTarget.harmonicMean\n    (α p : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  CFC.rpow (((1 - α) • (CFC.rpow A p)⁻¹ + α • (CFC.rpow B p)⁻¹)⁻¹) (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\mathcal H_{\\alpha,p}(A,B)\\le\\mathcal A_{\\alpha,q}(A,B)$ in the Loewner order for every pair of positive definite complex $2\\times2$ matrices $A,B$, must both $p\\ge1$ and $q\\ge1$ hold?",
+      "id": "universal-loewner-comparison",
+      "lean_fragment": "    (∀ A B : Matrix (Fin 2) (Fin 2) ℂ, A.PosDef → B.PosDef →\n      HiaiHarmonicArithmeticTarget.harmonicMean α p A B ≤\n        HiaiHarmonicArithmeticTarget.arithmeticMean α q A B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must both $p\\ge1$ and $q\\ge1$ hold?",
+      "id": "joint-exponent-bounds",
+      "lean_fragment": "1 ≤ p ∧ 1 ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hiai asks about the comparison for all positive semidefinite pairs in all finite dimensions. On that domain the weighted harmonic mean of $X,Y$ is defined by the limit of $(X+\\varepsilon I)!_\\alpha(Y+\\varepsilon I)$ as $\\varepsilon\\downarrow0$. The Lean target tests the necessity on positive definite pairs in dimension two. Every such pair is also among the pairs in Hiai's question.",
+      "id": "dimension-two-reduction",
+      "lean_fragment": "∀ A B : Matrix (Fin 2) (Fin 2) ℂ, A.PosDef → B.PosDef →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de348996ff0062db881fa72dfceb9e981bad3e79",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the simultaneous lower bounds using the universal comparison on positive definite complex two-by-two matrices. This test class suffices for the necessity on all positive semidefinite pairs in the source.",
+      "credit": "Fumio Hiai asks the necessity question in §5(4) of arXiv:2508.20309v2 and gives sufficiency there via Theorem 4.16. TrureTuring's HiaiHarmonicArithmetic.result proves the positive definite two-by-two necessity at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Hiai gives sufficiency when both exponents are at least one. The necessity question asks whether either exponent can drop below one while the Loewner comparison still holds on every admissible pair.",
+      "statement": "Fix $0<\\alpha<1$ and $p,q>0$. For positive definite complex matrices $A,B$, define Hiai's weighted quasi-harmonic and quasi-arithmetic means by\n$$\n\\begin{aligned}\n\\mathcal H_{\\alpha,p}(A,B)\n  &= \\left(\\bigl((1-\\alpha)(A^p)^{-1}+\\alpha(B^p)^{-1}\\bigr)^{-1}\\right)^{1/p},\\\\\n\\mathcal A_{\\alpha,q}(A,B)\n  &= \\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n\\end{aligned}\n$$\nIf $\\mathcal H_{\\alpha,p}(A,B)\\le\\mathcal A_{\\alpha,q}(A,B)$ in the Loewner order for every pair of positive definite complex $2\\times2$ matrices $A,B$, must both $p\\ge1$ and $q\\ge1$ hold?",
+      "title": "Necessity in Hiai’s quasi-harmonic versus quasi-arithmetic matrix mean inequality in dimension two"
+    },
+    "zh": {
+      "contribution": "Lean 用所有二阶复正定矩阵对的比较检验两个指数的必要下界。该检验足以推出原文全维数半正定矩阵比较的必要性。",
+      "credit": "Fumio Hiai 在 arXiv:2508.20309v2 第 45 页 §5(4) 提出必要性问题并用定理 4.16 给出充分性。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 HiaiHarmonicArithmetic.result 中证明二阶复正定情形的必要性。",
+      "motivation": "Hiai 给出两个指数均至少为一时的充分性，并询问能否在某个指数低于一时仍对所有输入有 Löwner 序比较。",
+      "statement": "固定 $0<\\alpha<1$ 及 $p,q>0$。对复正定矩阵 $A,B$，定义 Hiai 的加权拟调和均值和加权拟算术均值\n$$\n\\begin{aligned}\n\\mathcal H_{\\alpha,p}(A,B)\n  &= \\left(\\bigl((1-\\alpha)(A^p)^{-1}+\\alpha(B^p)^{-1}\\bigr)^{-1}\\right)^{1/p},\\\\\n\\mathcal A_{\\alpha,q}(A,B)\n  &= \\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n\\end{aligned}\n$$\n如果对任意一对 $2\\times2$ 复正定矩阵 $A,B$ 都有 Löwner 序下的 $\\mathcal H_{\\alpha,p}(A,B)\\le\\mathcal A_{\\alpha,q}(A,B)$，是否必有 $p\\ge1$ 且 $q\\ge1$？",
+      "title": "Hiai 拟调和与拟算术矩阵均值不等式的二维必要性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085309-BAED-HiaiHarmonicArithmeticNecessity",
+  "review_scope": {
+    "boundary_cases": "The endpoint weights are degenerate by Remark 2.1(1). Singular inputs use the source's regularized harmonic mean. Remark 2.7(2) gives the scalar comparison for all positive exponents. The target includes p = 1 and q = 1.",
+    "correspondence": {
+      "conclusion": "The universally valid comparison implies both p ≥ 1 and q ≥ 1, including the boundary value one for either exponent.",
+      "correspondence": "On positive definite inputs the inverse in §2.1(ii) is the ordinary inverse and CFC.rpow agrees with real spectral powers. For the same fixed parameters, the source's all-dimensional positive semidefinite premise implies the dimension-two positive definite premise.",
+      "definitions": "Section 2.1(i)–(ii), p. 4, applies the weighted arithmetic or harmonic operation to the input powers before taking the reciprocal exponent. Section 2.2(a), p. 7, defines X ≤ Y by positive semidefiniteness of Y − X.",
+      "hypotheses": "Each interior real weight and each pair of positive real exponents is fixed before the comparison is assumed for all positive definite complex two-by-two matrix pairs.",
+      "reviewer": "site-review-vusnZ5bV50UeKgoNz8_rrBf61gTcNlTnNyjWl0bYl80",
+      "scope": "Hiai posed necessity and supplied sufficiency via Theorem 4.16. The frozen proposition and the fixed TrureTuring result establish necessity on the two-by-two test class. The all-dimensional implication follows by restricting the source premise.",
+      "source_statement": "Fumio Hiai, arXiv:2508.20309v2, §5(4), p. 45, asks if universal Loewner comparison from the quasi-harmonic mean to the quasi-arithmetic mean forces both exponents to be at least one. Section 2, pp. 3–4, defines universal comparison across all finite dimensions."
+    },
+    "dependencies": "The target uses Mathlib matrix positivity and Loewner order together with continuous functional calculus for real powers. The source correspondence uses §2.1(i)–(ii), Remark 2.1(1), §2.2(a), Remark 2.7 and §5(4).",
+    "domains": "The parameters are real, with 0 < α < 1 and p,q > 0. Matrix inputs have complex entries and two rows and columns. Both inputs satisfy Matrix.PosDef.",
+    "nonvacuity": "The identity pair is an admissible positive definite test pair. The universal premise itself holds, for instance at p = q = 1, by the sufficient comparison established in §5(4).",
+    "preparer": "site-publication-de348996ff0062db881fa72dfceb9e981bad3e79",
+    "reviewer": "site-review-vusnZ5bV50UeKgoNz8_rrBf61gTcNlTnNyjWl0bYl80",
+    "source_sha256": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2",
+    "target_digest": "322f932ea39bfad591e987087584c43e5226f07f8a2bc45c785aeb947e0a064f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai"
+    ],
+    "locator": "arXiv:2508.20309v2, §5(4), p. 45, necessity of p ≥ 1 and q ≥ 1 in the universal Loewner comparison.",
+    "path": "README.md",
+    "prior_credit": "Fumio Hiai posed the necessity question and gave sufficiency for p, q ≥ 1 in §5(4), using Theorem 4.16. TrureTuring’s D5.S3.Quantum.Matrix.HiaiHarmonicArithmetic.result proves necessity already for positive definite complex two-by-two matrices.",
+    "revision": "de348996ff0062db881fa72dfceb9e981bad3e79",
+    "sha256": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2"
+  },
+  "source_digest": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2",
+  "sources": {
+    "README.md": {
+      "sha256": "c7d1034fd70bdd0f9ea411b080c71adbe2a54f7cca63259e5326fc1f8fe84dc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic\n\nopen scoped MatrixOrder Matrix.Norms.L2Operator ComplexOrder\n\n/-- Hiai's quasi-arithmetic mean on positive definite complex `2 × 2` matrices. -/\nnoncomputable def HiaiHarmonicArithmeticTarget.arithmeticMean\n    (α q : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  CFC.rpow ((1 - α) • CFC.rpow A q + α • CFC.rpow B q) (1 / q)\n\n/-- Hiai's quasi-harmonic mean on positive definite complex `2 × 2` matrices. -/\nnoncomputable def HiaiHarmonicArithmeticTarget.harmonicMean\n    (α p : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  CFC.rpow (((1 - α) • (CFC.rpow A p)⁻¹ + α • (CFC.rpow B p)⁻¹)⁻¹) (1 / p)\n\n/-- The necessity in Hiai's §5(4), with the comparison tested in dimension two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α p q : ℝ, 0 < α → α < 1 → 0 < p → 0 < q →\n    (∀ A B : Matrix (Fin 2) (Fin 2) ℂ, A.PosDef → B.PosDef →\n      HiaiHarmonicArithmeticTarget.harmonicMean α p A B ≤\n        HiaiHarmonicArithmeticTarget.arithmeticMean α q A B) →\n    1 ≤ p ∧ 1 ≤ q\n",
+    "state": "preparing",
+    "target_digest": "322f932ea39bfad591e987087584c43e5226f07f8a2bc45c785aeb947e0a064f"
+  },
+  "target_id": "proposition"
+}
